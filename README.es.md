@@ -11,6 +11,7 @@ El humanoide sale de fábrica sabiendo caminar, pero no sabe hacer tu trabajo. E
 ## 📖 Guía de uso
 
 - [Guía ilustrada](https://inematds.github.io/humanoide-na-pratica/guia/es/)
+- 🎬 Video: https://www.youtube.com/watch?v=x2M4PS5lG8Y (explicativo, 2 min 55 s, en portugués)
 - 🎬 Video: https://www.youtube.com/watch?v=oEaAQhRWu4Y (Short, 51 s, en portugués)
 - [Playbook: de la carpeta vacía al kit](PLAYBOOK.es.md)
 - Kit: este repositorio

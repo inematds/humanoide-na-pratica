@@ -11,6 +11,7 @@ O humanoide já sai da fábrica sabendo andar, mas não sabe fazer o seu trabalh
 ## 📖 Guia de uso
 
 - [Guia ilustrado](https://inematds.github.io/humanoide-na-pratica/guia/)
+- 🎬 Vídeo: https://www.youtube.com/watch?v=x2M4PS5lG8Y (explicativo, 2 min 55 s)
 - 🎬 Vídeo: https://www.youtube.com/watch?v=oEaAQhRWu4Y (Short, 51 s)
 - [Playbook: da pasta vazia ao kit](PLAYBOOK.md)
 - Kit: este repositório
