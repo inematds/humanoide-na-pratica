@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humanoide na Prática — ensine a tarefa, faça a conta e prove que funciona</title>
+<meta name="description" content="O humanoide já sabe andar. Veja como ensinar o seu trabalho a ele, o que dá para vender e quanto custam bateria, barulho e manutenção.">
+<meta property="og:title" content="Humanoide na Prática: como ensinar, vender e manter">
+<meta property="og:description" content="Ele já anda. O seu trabalho, você ensina. Grátis no inema.club.">
+<meta property="og:image" content="https://inematds.github.io/humanoide-na-pratica/guia/assets/banner.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/humanoide-na-pratica/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/humanoide-na-pratica/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/humanoide-na-pratica/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* mapa "O que gasta IA" (#custos, D40): no celular cada etapa vira um bloco, para a variável aparecer sem arrastar */
+  #custos .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+  #custos code{overflow-wrap:anywhere}#custos table{width:100%;border-collapse:collapse}
+  @media(max-width:820px){#custos .tres-c{grid-template-columns:1fr}}
+  @media(max-width:540px){#custos table{min-width:0;display:block}#custos tbody,#custos thead{display:block}#custos tr:first-child{display:none}
+    #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos td{display:block;padding:1px 0;border:0}#custos td:first-child{font-family:Sora;font-weight:800}}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+.questao .q-img{margin-top:22px}
+.c-bat,.c-som,.c-man,.c-pro{padding:16px 14px;min-height:200px}
+.scan .res{font-family:Sora;font-weight:800;color:var(--amb2,var(--amb));margin:14px 0 0;font-size:.95rem;text-align:center}
+.c-bat .fila{display:flex;gap:3px;height:74px;margin-top:18px}.c-bat .fila i{font-style:normal;font-family:Sora;font-weight:800;display:flex;align-items:center;justify-content:center;border-radius:6px;color:#0c0c10}
+.c-bat .fila .a,.c-bat .fila .b{flex:1}.c-bat .a{background:#FACC15}.c-bat .b{background:#7dd3fc}.c-bat .t{background:#94a3b8}.c-bat .fila .t{flex:0 0 7px}
+.c-bat .leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:.82rem;color:var(--mut)}.c-bat .leg b{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
+.c-som{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.c-som .col-s{height:176px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.c-som .col-s i{width:62%;max-width:46px;background:#7dd3fc;border-radius:6px 6px 0 0;flex:0 1 auto}.c-som .col-s:nth-child(4) i{background:#FACC15}.c-som .col-s b{font-family:Sora}.c-som .col-s span{font-size:.78rem;color:var(--mut);text-align:center}.c-som .res{grid-column:1/-1}
+.c-man{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center}.c-man svg rect{fill:none;stroke:var(--mut);stroke-width:2.5}.c-man svg .pt{fill:#FACC15}.c-man ul{list-style:none;margin:0;padding:0}.c-man li{padding:7px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.c-pro .grade{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:12px}.c-pro .grade i{font-style:normal;font-weight:800;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:6px;background:#4ade80;color:#0c0c10;font-size:.85rem}.c-pro .grade .x{background:#f87171}.c-pro .grade .m{background:#FACC15}.c-pro .leg2{text-align:center;margin:14px 0 0;font-size:.92rem;color:var(--mut)}
+@media(max-width:540px){.c-pro .grade{grid-template-columns:repeat(5,1fr)}.c-pro .grade i{aspect-ratio:1.5}.c-man{grid-template-columns:90px 1fr}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🦾 Humanoide na Prática</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Seções"><a href="#jeitos">As 4 contas</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a class="on" aria-current="true" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Humanoide</span> <span class="esp">na Prática: como ensinar, vender e manter</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Ele já sabe andar.</span> <span class="l">O trabalho, você ensina.</span> <span class="l">Mas antes, faça a conta.</span></span>
+</h1>
+<p class="lead">Quem compra um humanoide pela demonstração descobre depois a bateria de duas horas, o operador do lado e a garantia de oito meses. Aqui você vê o que ele já faz, como ensinar uma tarefa sua, que serviço dá para vender com isso e quanto custa um dia de trabalho.</p>
+</div>
+<figure class="f2"><img alt="Banner Humanoide na Prática: ensine uma tarefa, faça a conta, prove que funciona" height="788" src="assets/banner.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar o pedido e começar</a>
+<a class="btn ghost" href="#importantes">Ver o que dá para vender</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis, e você não precisa ter um robô para fazer as contas.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Preços e dados dos robôs têm fonte, conferida em 22/12/2026.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Um levantamento de dezembro achou cliente pagante em 4 de 43 humanoides.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Robô humanoide segura uma caneca azul sobre a bancada de uma cozinha" height="733" src="assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">Em uma frase</p>
+<p class="frase"><strong>Você quer pôr um humanoide para trabalhar, ou ganhar dinheiro ensinando robôs, sem descobrir o custo depois da compra.</strong> Este kit gratuito traz três coisas:</p>
+<ul class="tres-j">
+<li>as contas: quantas baterias, alugar ou comprar, quanto cobrar para ensinar uma tarefa;</li>
+<li>os modelos: ficha da tarefa, plano de gravação, proposta para o cliente e rotina de cuidado;</li>
+<li>os fatos: 32 informações com fonte, data e quem disse.</li>
+</ul>
+<p class="mut">As contas rodam no seu computador, sem internet. A parte do robô de verdade depende de você ter acesso a um.</p>
+<h2 style="margin-top:44px">O que já vem treinado, e o que não vem</h2>
+<p class="sub">O humanoide sai da fábrica com o corpo treinado: ficar em pé, andar, se equilibrar, acenar. Em robôs como o G1, boa parte disso se treina no simulador, um mundo de computador onde ele cai milhares de vezes sem quebrar. O que ele não traz é o seu trabalho: qual copo pegar, em que caixa pôr, o que fazer quando escorrega.</p>
+<p class="analogia"><b>Como no dia a dia:</b> é um funcionário novo que chega em boa forma, sem conhecer a casa. Onde ficam as coisas e como se trabalha ali, alguém tem de mostrar.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quem</p>
+<h2>É para você se…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Mulher de camisa azul num showroom de robôs" class="quem-img" height="507" loading="lazy" src="assets/quem-compra.jpg" width="760"/>
+<h3>Você pensa em alugar ou comprar</h3>
+<p>Viu o robô num evento e quer um na empresa. Antes, quer saber quantas horas ele trabalha e em quantos dias a compra se paga.</p>
+<p class="usa">Usa: a conta da bateria e a do aluguel</p></article>
+<article class="pub"><img alt="Homem de óculos numa oficina, ao lado de um robô" class="quem-img" height="507" loading="lazy" src="assets/quem-robo.jpg" width="760"/>
+<h3>Você tem acesso a um robô</h3>
+<p>Ele anda, acena e dança. Agora você quer que ele faça uma tarefa útil, e saber se ela funciona sem ninguém ajudando.</p>
+<p class="usa">Usa: a ficha, o plano de gravação e a prova</p></article>
+<article class="pub"><img alt="Homem de barba grisalha com uma prancheta numa pequena empresa" class="quem-img" height="507" loading="lazy" src="assets/quem-servico.jpg" width="760"/>
+<h3>Você quer cobrar por isso</h3>
+<p>Quer oferecer o treino de tarefas a quem já tem robô, com preço, prazo e um jeito claro de dizer se ficou pronto.</p>
+<p class="usa">Usa: a conta do treino e a proposta</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Seis cartões: escolher a tarefa, ensinar o robô, provar 20 vezes, trocar a bateria, medir o barulho, cuidar das peças" height="788" loading="lazy" src="assets/banner-grade.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Como funciona</p>
+<h2>Como ensinar uma tarefa ao robô, em 5 passos</h2>
+<p class="sub">É o caminho que a NVIDIA e a Unitree documentam para o G1, o humanoide da Unitree, somado à prova que usamos nos nossos cursos.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Escolha uma tarefa pequena</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Preenche a ficha: o que ele pega, onde põe, o que conta como certo e o que acontece se errar. "Guardar o copo azul na caixa" serve. "Arrumar a cozinha" não.</p></div>
+<p class="porque"><span>Por quê</span> Cada tarefa é treinada à parte. Tarefa vaga não dá para provar nem para cobrar.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>Confira se o robô aceita aprender</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Pergunta ao vendedor se a versão permite desenvolvimento próprio. No G1, a tabela do fabricante libera isso só na versão EDU, com preço sob consulta. O de US$ 13.500 não libera.</p></div>
+<p class="porque"><span>Por quê</span> Sem essa liberação, o robô faz só o que já veio pronto e o que o fabricante lançar.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Mostre a tarefa, muitas vezes</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Com óculos de realidade virtual, você mexe os braços e o robô copia. Isso se chama teleoperação. Cada vez que dá certo vira uma demonstração gravada. A NVIDIA recomenda de 50 a 100, no mínimo.</p></div>
+<p class="porque"><span>Por quê</span> O robô aprende imitando. Demonstração errada ensina o erro, então ela é descartada na hora.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>O computador treina</h3></header>
+<div class="quem"><span class="tag ia">A IA</span><p>Um modelo aberto, que já viu muito robô, estuda as suas gravações e aprende a repetir a tarefa. O exemplo da NVIDIA usa um computador com 4 placas de vídeo, que dá para alugar por hora.</p></div>
+<p class="porque"><span>Por quê</span> Partir de um modelo pronto evita começar do zero. O que indicamos aqui, o GR00T N1.7, permite uso comercial.</p>
+</article>
+<article class="passo">
+<header><span class="n">5</span><h3>Prove 20 vezes, sem ajudar</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Deixa o robô tentar 20 vezes e anota: acertou? alguém ajudou? quanto demorou?</p></div>
+<div class="quem"><span class="tag prog">O programa</span><p>Lê a anotação e responde APROVADO ou REPROVADO, conforme a meta combinada.</p></div>
+<p class="porque"><span>Por quê</span> Um vídeo mostra a vez que deu certo. Vinte tentativas mostram com que frequência dá certo.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">As 4 contas</p>
+<h2>Bateria, barulho, manutenção e treino</h2>
+<p class="sub">São as quatro contas que o vídeo de demonstração não mostra. As cenas usam a saída do kit; os números marcados como exemplo são inventados para você ver a conta andando.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="8"><div class="ctl"><span>Um dia de 8 horas com o G1</span><button data-btn="" type="button">Pausar</button></div>
+<div class="c-bat"><div class="fila"><i class="a" data-at="1">A</i><i class="t" data-at="2"></i><i class="b" data-at="3">B</i><i class="t" data-at="4"></i><i class="a" data-at="5">A</i><i class="t" data-at="6"></i><i class="b" data-at="7">B</i></div>
+<div class="leg"><span><b class="a"></b>bateria A</span><span><b class="b"></b>bateria B</span><span><b class="t"></b>troca de 5 min</span></div>
+<p class="res" data-at="8">2 baterias · 3 trocas · 7 h 45 min trabalhando</p></div></div>
+<div class="jl-txt">
+<p class="num">Conta 1</p>
+<h3>Bateria</h3>
+<p class="bom">Uma carga do G1 dura perto de duas horas. O dia inteiro pede rodízio.</p>
+<p>O fabricante informa cerca de 2 horas de uso e bateria de troca rápida. Pelo carregador que vem na ficha, encher leva pelo menos 1,8 hora. Com duas baterias e um carregador, o dia fecha. Com uma só, o robô para quase metade do tempo.</p>
+<p class="analogia">Como furadeira de obra: quem trabalha o dia todo tem uma bateria na mão e outra no carregador.</p>
+<ul class="chips"><li>andar e erguer peso gasta mais</li><li>peça uma terceira de reserva</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="5"><div class="ctl"><span>Medição de exemplo, com celular</span><button data-btn="" type="button">Pausar</button></div>
+<div class="c-som"><div class="col-s" data-at="1"><i style="height:38%"></i><b>38</b><span>sala vazia</span></div><div class="col-s" data-at="2"><i style="height:40%"></i><b>40</b><span>em pé</span></div><div class="col-s" data-at="3"><i style="height:62%"></i><b>49</b><span>braços</span></div><div class="col-s" data-at="4"><i style="height:92%"></i><b>59</b><span>andando</span></div>
+<p class="res" data-at="5">números inventados, em decibéis (dB)</p></div></div>
+<div class="jl-txt">
+<p class="num">Conta 2</p>
+<h3>Barulho dos motores</h3>
+<p class="bom">Quase ninguém publica. Meça no lugar onde ele vai trabalhar.</p>
+<p>A 1X informa 22 dB para o NEO, um robô de casa, mas não diz a que distância nem fazendo o quê. A Unitree não informa o do G1. Quem aluga descreve um zumbido baixo e som de juntas, que aparece em gravação silenciosa. O kit ensina a medir com o celular e separa o robô do som da sala.</p>
+<p class="analogia">Como escolher geladeira: em silêncio na loja cheia, todas parecem quietas. O teste é na sua cozinha, à noite.</p>
+<ul class="chips"><li>meça a 1 metro</li><li>parado, braços e andando</li><li>o piso muda o som do passo</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="5"><div class="ctl"><span>O que olhar no robô</span><button data-btn="" type="button">Pausar</button></div>
+<div class="c-man"><svg aria-hidden="true" viewBox="0 0 120 200"><rect height="24" rx="10" width="26" x="47" y="6"/><rect height="62" rx="12" width="48" x="36" y="36"/><rect height="66" rx="7" width="14" x="16" y="40"/><rect height="66" rx="7" width="14" x="90" y="40"/><rect height="88" rx="8" width="19" x="38" y="102"/><rect height="88" rx="8" width="19" x="63" y="102"/><circle class="pt" cx="23" cy="92" data-at="1" r="8"/><circle class="pt" cx="60" cy="56" data-at="2" r="8"/><circle class="pt" cx="60" cy="84" data-at="3" r="8"/><circle class="pt" cx="47" cy="146" data-at="4" r="8"/></svg>
+<ul><li data-at="1">Antebraço e mãos</li><li data-at="2">Entrada de ar livre</li><li data-at="3">Bateria sem batida</li><li data-at="4">Parafusos das juntas</li><li data-at="5"><b>Horas e quedas no diário</b></li></ul></div></div>
+<div class="jl-txt">
+<p class="num">Conta 3</p>
+<h3>Manutenção</h3>
+<p class="bom">O custo por ano ainda não é conhecido. Nem por quem fabrica.</p>
+<p>A Agility, que fabrica o Digit, escreveu à SEC, o órgão que fiscaliza a bolsa americana, que a vida útil e o custo de conserto ainda não foram provados em escala. A Figure contou que a peça que mais falhou em 1.250 horas de fábrica foi o antebraço: pouco espaço, calor e cabo dobrando.</p>
+<p class="analogia">Como carro de modelo novo: sem tabela de oficina, você guarda uma reserva e anota tudo. O seu diário vira a sua tabela.</p>
+<ul class="chips"><li>garantia do G1: 8 meses</li><li>G1 EDU: 18 meses</li><li>NEO: 3 anos, na compra</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="6"><div class="ctl"><span>Prova de exemplo: guardar o copo</span><button data-btn="" type="button">Pausar</button></div>
+<div class="c-pro"><div class="grade"><i data-at="1">✓</i><i data-at="1">✓</i><i data-at="1">✓</i><i data-at="1">✓</i><i class="x" data-at="1">✕</i><i data-at="2">✓</i><i data-at="2">✓</i><i data-at="2">✓</i><i data-at="2">✓</i><i data-at="2">✓</i><i data-at="3">✓</i><i class="m" data-at="3">?</i><i data-at="3">✓</i><i data-at="3">✓</i><i data-at="3">✓</i><i data-at="4">✓</i><i data-at="4">✓</i><i class="x" data-at="4">✕</i><i data-at="4">✓</i><i data-at="4">✓</i></div>
+<p class="leg2" data-at="5">2 erros e 1 vez com ajuda humana: 17 de 20</p><p class="res" data-at="6">85% · meta de 90% · REPROVADO</p></div></div>
+<div class="jl-txt">
+<p class="num">Conta 4</p>
+<h3>Treino</h3>
+<p class="bom">O preço sai das horas com o robô. O pronto sai da prova.</p>
+<p>O kit soma quem opera, o robô por dia e o computador, com as gravações perdidas e as rodadas repetidas. Depois confere a prova: só vale a tentativa que terminou certa e sem ninguém ajudar.</p>
+<p class="analogia">Como exame de direção: se o instrutor pisou no freio, não passou, mesmo que o carro tenha chegado.</p>
+<ul class="chips"><li>50 a 100 demonstrações por tarefa</li><li>20 tentativas na prova</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Unitree G1</th><th>1X NEO</th><th>Agility Digit v4</th><th>UBTECH Walker S2</th></tr></thead>
+<tbody>
+<tr><th>Onde trabalha</th><td>pesquisa e eventos</td><td>casa, em lançamento</td><td>galpão e fábrica</td><td>fábrica</td></tr>
+<tr><th>Uso por carga</th><td>cerca de 2 h</td><td>4 h</td><td>2 min para cada 1 de carga</td><td>não achamos número oficial</td></tr>
+<tr><th>Como recarrega</th><td>alguém troca a bateria</td><td>ele mesmo se liga na tomada; 6 min por hora de uso</td><td>ele mesmo vai à base</td><td>ele mesmo troca em até 3 min</td></tr>
+<tr><th>Ruído</th><td>não publicado</td><td>22 dB, sem dizer como mediu</td><td>não achamos</td><td>não achamos</td></tr>
+<tr><th>Preço público</th><td>US$ 13.500 o básico; EDU sob consulta</td><td>US$ 20.000 ou US$ 499 por mês</td><td>por contrato de serviço</td><td>não achamos</td></tr>
+<tr><th>Quem ensina tarefa nova</th><td>você, só na versão EDU</td><td>um especialista da 1X, à distância</td><td>a própria Agility</td><td>não achamos</td></tr>
+</tbody>
+</table>
+</div>
+<p class="fonte mut">Dados dos fabricantes, conferidos em 22/12/2026. Para comparar demonstrações em vídeo, use a <a href="https://inematds.github.io/humanoide-em-casa/guia/">Régua do Humanoide</a>.</p>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Questões importantes</p>
+<h2>Três perguntas antes de investir</h2>
+<div class="questao">
+<h3 class="q-tit"><span class="n">1</span> Posso vender o treinamento de um robô?</h3>
+<p class="sub">Pode. O serviço faz sentido, mas ainda não achamos tabela de preço para ele. O que já tem preço conhecido é o aluguel com operador e a hora de gravação.</p>
+<figure class="q-img largo"><img alt="Técnica com óculos de realidade virtual move os braços e o robô copia o gesto" height="733" loading="lazy" src="assets/q-vender.jpg" width="1100"/></figure>
+<div class="duas" style="margin-top:20px">
+<div class="bloco">
+<h3>Quatro jeitos de cobrar</h3>
+<ul class="lista sim">
+<li><div><strong>Robô com roteiro, por dia</strong><span>no Brasil, o G1 é anunciado a partir de R$ 8.999 a diária, com operador. Você vende o roteiro, a fala e a operação.</span></div></li>
+<li><div><strong>Tarefa treinada para um cliente</strong><span>ele tem o robô, você entrega a tarefa provada. O kit calcula o custo; a margem é sua.</span></div></li>
+<li><div><strong>Gravação para treinar robôs</strong><span>fábricas de dados chinesas vendem a hora entre US$ 70 e US$ 141. É volume alto e preço em queda.</span></div></li>
+<li><div><strong>Movimento em loja de robô</strong><span>a Unitree abriu a UniStore em maio de 2026. As fontes discordam sobre a parte de quem cria, então confirme antes.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O que trava a venda</h3>
+<ul class="lista">
+<li><div><strong>A tarefa não muda de robô</strong><span>outro modelo, outra mão ou outra mesa pede nova gravação e nova prova.</span></div></li>
+<li><div><strong>Os direitos</strong><span>quem aparece precisa autorizar, e o cliente precisa saber se a gravação dele treina o robô de outro.</span></div></li>
+<li><div><strong>O preço cai rápido</strong><span>na China, a diária saiu de mais de US$ 1.400 em 2025 para US$ 280 a 420 no começo de 2026.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> quem instala ar-condicionado não vende o aparelho. Vende o serviço de deixar funcionando naquela parede, e testa na frente do cliente.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span class="n">2</span> Que serviços já existem de fato?</h3>
+<p class="sub">Poucos, e quase todos são carregar coisas em fábrica e galpão. Um levantamento de 2 de dezembro achou 4 de 43 modelos com cliente pagante conhecido: Digit, Walker S2, Robotera L7 e o G1 da Galbot, que não é o da Unitree.</p>
+<figure class="q-img largo"><img alt="Robô carrega uma caixa num galpão, dentro de uma área separada por grade, com uma pessoa do lado de fora" height="733" loading="lazy" src="assets/q-servicos.jpg" width="1100"/></figure>
+<div class="duas" style="margin-top:20px">
+<div class="bloco">
+<h3>Trabalhando hoje</h3>
+<ul class="lista sim">
+<li><div><strong>Mover caixas em galpão</strong><span>o Digit passou de 100 mil caixas na GXO e de 65 mil horas somando os clientes.</span></div></li>
+<li><div><strong>Pôr peça em máquina</strong><span>o Figure 02 carregou mais de 90 mil peças na BMW. O projeto já terminou.</span></div></li>
+<li><div><strong>Evento e recepção</strong><span>no Brasil, é o que dá para contratar agora, com operador junto.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Ainda é promessa ou teste</h3>
+<ul class="lista">
+<li><div><strong>Cuidar da casa sozinho</strong><span>o NEO chega com o básico. Para o que não sabe, um especialista da 1X acompanha de longe.</span></div></li>
+<li><div><strong>Atender em concessionária no Brasil</strong><span>Omoda e Jaecoo anunciaram teste para 2027.</span></div></li>
+<li><div><strong>Trabalhar no meio das pessoas</strong><span>a Agility escreve que os humanoides de hoje, em geral, ficam separados por barreira.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> a empilhadeira também não circula entre os clientes. Ela tem corredor, faixa no chão e alguém responsável.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span class="n">3</span> Dá para começar sem ter robô?</h3>
+<p class="sub">Dá, e é por onde começamos. No simulador grátis você vê o robô andar, cair e repetir uma tarefa, sem quebrar nada. Os nossos cursos já fazem isso com o corpo do G1.</p>
+<figure class="q-img largo"><img alt="Notebook numa mesa mostra a simulação de um humanoide andando, ao lado de um braço robótico pequeno" height="733" loading="lazy" src="assets/q-sem-robo.jpg" width="1100"/></figure>
+<div class="duas" style="margin-top:20px">
+<div class="bloco">
+<h3>O que o INEMA já tem, grátis</h3>
+<ul class="lista sim">
+<li><div><strong><a href="https://inematds.github.io/formacao-fth-anatomia-v72/">O corpo do humanoide</a></strong><span>comece aqui se nunca mexeu com robô.</span></div></li>
+<li><div><strong><a href="https://inematds.github.io/formacao-fth-locomocao-v72/">Ensinar a andar</a></strong><span>o G1 no simulador, com treino e quedas.</span></div></li>
+<li><div><strong><a href="https://inematds.github.io/formacao-fth-operar-v72/">Operar um humanoide real</a></strong><span>área, parada, queda e lista de conferência.</span></div></li>
+<li><div><strong><a href="https://inematds.github.io/vla-mastery/">A IA que vê, entende e age</a></strong><span>como o modelo aprende com demonstrações.</span></div></li>
+<li><div><strong><a href="https://inematds.github.io/robotica-so101/guia/">O braço de mesa</a></strong><span>o jeito barato de treinar uma tarefa de verdade.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O que ainda não temos</h3>
+<ul class="lista">
+<li><div><strong>Um humanoide nosso</strong><span>as nossas medições são de simulador. Nenhuma foi feita em robô de corpo inteiro.</span></div></li>
+<li><div><strong>Medição de barulho e desgaste</strong><span>o kit traz o método. Os números virão de quem tem o robô.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> piloto aprende primeiro no simulador de voo. O avião vem depois, e a conta de um erro também.</p>
+</div>
+</div></section>
+
+<!-- SEM-IA: o kit é uma calculadora local em Python com modelos de texto; não chama IA nem API. -->
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de instalar</p>
+<h2>O que você precisa ter, e o que o kit não promete</h2>
+<div class="duas">
+<div class="bloco">
+<h3>Você precisa de</h3>
+<ul class="lista sim">
+<li><div><strong>Um computador com Python 3.8 ou mais novo.</strong><span>Python é a linguagem do kit. No Mac e no Windows pode ser preciso instalar, e a sua IA faz isso com o seu sim. Testado em Linux.</span></div></li>
+<li><div><strong>O Claude Code ou o Codex, para o jeito mais fácil.</strong><span>São IAs que rodam programas no seu computador, pedindo licença. Usam a sua assinatura.</span></div></li>
+<li><div><strong>Um robô, só para ensinar de verdade.</strong><span>Para as contas e a proposta, não precisa.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O kit não promete</h3>
+<ul class="lista">
+<li><div><strong>Renda com robô.</strong><span>Ele calcula custo e preço. Se há cliente, só a sua conversa responde.</span></div></li>
+<li><div><strong>Segurança certificada.</strong><span>A norma para robô que se equilibra ainda é rascunho. A rotina é um roteiro, e o manual do seu robô vem antes.</span></div></li>
+<li><div><strong>O intervalo oficial de manutenção.</strong><span>O site de suporte da Unitree bloqueou a nossa leitura. Peça o manual ao vendedor antes de comprar.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">Na prática</p>
+<h2>Para começar, cole este pedido na sua IA</h2>
+<ol class="tres">
+<li><p>Abra o Claude Code ou o Codex numa pasta sua.</p></li>
+<li><p>Cole o pedido. A IA lê o kit e pergunta sobre o seu caso.</p></li>
+<li><p>Responda com o que souber. No fim você tem a conta do dia, a ficha da tarefa e, se quiser cobrar, a proposta.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>O texto é para a IA. Você só copia.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
+</div>
+<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/humanoide-na-pratica (o README, o humanoide.py, a pasta modelos e o dados/fatos.csv). Me explique em linguagem simples o que ele calcula e o que ele não sabe. Não instale nem mude nada antes do meu sim.
+
+Com o meu sim: baixe o kit numa pasta minha, rode os testes e me mostre que passaram. Depois me pergunte, uma coisa por vez: qual tarefa eu quero que o robô faça, em que lugar, quantas horas por dia, se penso em alugar, comprar ou vender o serviço, e os preços que eu já recebi.
+
+Com as respostas: preencha a ficha da tarefa, rode a conta da bateria e a de alugar ou comprar e, se eu quiser vender, a do treino, e monte a proposta. Diga quais números vieram de mim, quais vieram do fabricante e quais são suposição. Se uma máquina mais simples resolver a tarefa, me diga isso antes de tudo.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Quer só entender, sem instalar?</h3><p class="mut">Leia <a href="#jeitos">as 4 contas</a> e as <a href="#importantes">três perguntas</a>. Elas valem para qualquer humanoide.</p></div>
+<div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador. O repositório é <a href="https://github.com/inematds/humanoide-na-pratica" target="_blank" rel="noopener">github.com/inematds/humanoide-na-pratica</a>.</p></div>
+<div class="bloco"><h3>É técnico?</h3><p class="mut">Os comandos e os arquivos estão no <a href="https://github.com/inematds/humanoide-na-pratica/blob/main/README.md" target="_blank" rel="noopener">README</a>. Para montar do zero, veja o <a href="https://github.com/inematds/humanoide-na-pratica/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Vídeos</p>
+<h2>Veja o projeto em vídeo</h2>
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+<!-- VIDEOS:FIM -->
+</div></section>
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>O que medimos no simulador, e nos testes do kit</h2>
+<div class="numeros">
+<div class="numero"><b>6,6 m</b><span>o G1 andou em 10 segundos no simulador, com o andar já treinado, sem cair. Sem esse treino, caiu em 1,4 segundo.</span></div>
+<div class="numero"><b>4 cm</b><span>de degrau derrubaram o mesmo robô no simulador. Ele tinha passado pelos de 2 e 3 cm. Olhe o piso antes de alugar.</span></div>
+<div class="numero"><b>4 → 19</b><span>acertos em 20 no simulador de mesa, depois de dar a cada objeto a sua vaga. O mesmo robô, com um plano melhor.</span></div>
+<div class="numero"><b>23 de 23</b><span>testes automáticos do kit passando em 22/12/2026.</span></div>
+</div>
+<p class="sub fonte">Medições: <a href="https://github.com/inematds/formacao-fth-locomocao-v72/tree/main/kit/saidas">curso Ensinar a andar</a> e <a href="https://github.com/inematds/robotica-real2sim">Real2Sim</a>, em outubro de 2026. Fontes principais dos outros números: <a href="https://www.unitree.com/g1/">Unitree</a>, <a href="https://www.1x.tech/neo">1X</a>, <a href="https://www.sec.gov/Archives/edgar/data/0002074973/000121390026120832/ea0312345-s1a1_agility.htm">Agility na SEC</a>, <a href="https://www.figure.ai/news/production-at-bmw">Figure na BMW</a>, <a href="https://theroboticlife.com/humanoid-deployment-tracker/">levantamento de clientes</a>, <a href="https://smartcenterbc.com.br/robos/">aluguel no Brasil</a>, <a href="https://nvlabs.github.io/GR00T-WholeBodyControl/tutorials/vla_workflow.html">NVIDIA</a>. A lista toda, com quem disse e quando, está em <a href="https://github.com/inematds/humanoide-na-pratica/blob/main/dados/fatos.csv">dados/fatos.csv</a>.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Perguntas</p>
+<h2>Perguntas antes de começar</h2>
+<div class="faq">
+<details><summary>Preciso programar?</summary><p>Para as contas e a proposta, não: a sua IA roda o kit. Para treinar o robô de verdade, alguém da equipe precisa saber mexer com Linux e com o computador de treino.</p></details>
+<details><summary>Vale mais alugar ou comprar?</summary><p>Depende dos dias de uso. Com diária de R$ 8.999, compra de R$ 219.000, operador seu a R$ 600 por dia e 10% ao ano para conserto, a compra empata em 29 dias no primeiro ano. Os dois últimos valores são exemplo: troque pelos seus.</p></details>
+<details><summary>O robô de US$ 13.500 serve para treinar?</summary><p>Pela tabela do fabricante, não. O desenvolvimento próprio aparece só no G1 EDU. O básico faz os movimentos que já vêm nele e os que o fabricante libera.</p></details>
+<details><summary>Uma IA como o Claude pode comandar o robô?</summary><p>Em teste, sim. A Unitree publicou em dezembro 13 habilidades abertas em que um agente olha pela câmera e decide o próximo movimento. É lento: separar canetas levou de 20 a 44 minutos por rodada, e o fabricante pede uma pessoa ao lado com o botão de parada.</p></details>
+<details><summary>Quantas horas ele aguenta por dia?</summary><p>Com rodízio de bateria, a conta passa de 7 em um dia de 8. Falta saber por quantos meses. O melhor dado público é o da BMW: turnos de 10 horas, cinco dias por semana, até somar 1.250 horas.</p></details>
+<details><summary>Um braço de mesa não resolve?</summary><p>Muitas vezes, sim. Se o trabalho fica parado num lugar só, um braço fixo costuma ser mais simples e não cai. O humanoide se justifica quando a tarefa muda de lugar num espaço feito para gente.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>Qual tarefa do seu dia você ensinaria primeiro a um robô?</h2>
+<p>O guia e o kit Humanoide na Prática estão grátis no inema.club, direto na internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar o pedido</a></div>
+<p class="tresv"><a href="https://github.com/inematds/humanoide-na-pratica/tree/main/modelos">Modelos</a><span> · </span><a href="https://github.com/inematds/humanoide-na-pratica/blob/main/PLAYBOOK.md">Construir do zero (playbook)</a><span> · </span><a href="https://github.com/inematds/humanoide-na-pratica">O kit no GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>Humanoide na Prática · kit do INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/humanoide-na-pratica" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema escuro", "copiado": "Copiado", "avisoCopiado": "Pedido copiado.", "selecione": "Selecione o texto e copie", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='humanoide-na-pratica-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
