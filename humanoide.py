@@ -99,6 +99,14 @@ def _roda(total, uso, recarga, troca, carregadores, n):
     return dict(baterias=n, paradas=paradas, util=util, parado=total - util, total=total, espera=espera)
 
 
+def limite_recarga(horas, uso, recarga, troca, carregadores, baterias):
+    """Maior recarga, em minutos inteiros, em que esse número de baterias ainda evita espera."""
+    m = int(recarga)
+    while m < horas * 60 and _roda(horas * 60, uso, m + 1, troca, carregadores, baterias)["espera"] < 1e-9:
+        m += 1
+    return m
+
+
 # ---------------------------------------------------------------- conta
 def conta(diaria, compra, operador=0.0, reserva=0.0, dias=None):
     """Compra x aluguel. diaria já inclui operador; quem compra paga operador por dia e uma
@@ -125,13 +133,15 @@ def treino(demos, minutos, perda, hora, robo_dia, computador, prova=20, horas_di
     positivo("margem", margem, True), positivo("rodadas", rodadas)
     if perda >= 100:
         raise Erro("perda precisa ser menor que 100")
+    if margem >= 100:
+        raise Erro("margem precisa ser menor que 100: ela é a parte do preço que fica com você")
     gravar = math.ceil(demos / (1 - perda / 100) - 1e-9)
     por_rodada = (gravar + prova) * minutos / 60 + ajuste
     horas = por_rodada * rodadas
     dias = math.ceil(horas / horas_dia - 1e-9)
     custo = horas * hora + dias * robo_dia + computador * rodadas
     return dict(gravar=gravar, horas=horas, dias=dias, pessoa=horas * hora, robo=dias * robo_dia,
-                computador=computador * rodadas, custo=custo, preco=custo * (1 + margem / 100))
+                computador=computador * rodadas, custo=custo, preco=custo / (1 - margem / 100))
 
 
 # ---------------------------------------------------------------- aceite
@@ -248,7 +258,7 @@ def main(argv=None):
     a = s.add_parser("dia", help="baterias e pausas")
     a.add_argument("--horas", type=float, default=8, help="horas do dia de trabalho")
     a.add_argument("--uso", type=float, default=120, help="minutos por carga (G1: 120)")
-    a.add_argument("--recarga", type=float, default=108, help="minutos para carregar (G1, pela conta do carregador: 108)")
+    a.add_argument("--recarga", type=float, default=108, help="minutos para carregar (108 é o mínimo teórico do carregador do G1; meça o seu)")
     a.add_argument("--troca", type=float, default=5, help="minutos para trocar a bateria")
     a.add_argument("--carregadores", type=int, default=1)
     a.add_argument("--no-robo", action="store_true", help="o robô para e carrega sozinho (NEO, Digit)")
@@ -269,7 +279,7 @@ def main(argv=None):
     a.add_argument("--ajuste", type=float, default=0, help="horas extras de preparação por rodada")
     a.add_argument("--rodadas", type=int, default=1, help="quantas vezes repetir gravar, treinar e provar")
     a.add_argument("--horas-dia", type=float, default=6, help="horas úteis com o robô por dia")
-    a.add_argument("--margem", type=float, default=0, help="sua margem, em %%")
+    a.add_argument("--margem", type=float, default=0, help="parte do preço que fica com você, em %% (50 = metade)")
     a = s.add_parser("aceite", help="a tarefa passou?")
     a.add_argument("arquivo")
     a.add_argument("--meta", type=float, default=90, help="%% de acerto sem ajuda combinado com o cliente")
@@ -294,6 +304,9 @@ def cmd_dia(o):
     else:
         c = "1 carregador" if o.carregadores == 1 else f"{o.carregadores} carregadores"
         print(f"Baterias: {r['baterias']} (com {c}) · trocas: {r['paradas']}")
+    if not o.no_robo and r["paradas"]:
+        lim = limite_recarga(o.horas, o.uso, o.recarga, o.troca, o.carregadores, r["baterias"])
+        print(f"Vale enquanto a recarga real ficar em até {lim} min. Cronometre a sua antes de contratar")
     print(f"Trabalhando: {hm(r['util'])} · parado: {hm(r['parado'])} · {br(100 * r['util'] / r['total'], 0)}% do dia")
     return 0
 
@@ -316,7 +329,7 @@ def cmd_treino(o):
     print(f"Gravar {r['gravar']} demonstrações para ficar com {o.demos} boas · {o.rodadas} rodada(s)")
     print(f"Tempo com o robô: {br(r['horas'], 1)} h, em {r['dias']} dia(s)")
     print(f"Pessoa {br(r['pessoa'])} + robô {br(r['robo'])} + computador {br(r['computador'])} = custo {br(r['custo'])}")
-    print(f"Preço com {br(o.margem, 0)}% de margem: {br(r['preco'])}")
+    print(f"Preço com {br(o.margem, 0)}% de margem: {br(r['preco'])} · sobra {br(r['preco'] - r['custo'])}")
     return 0
 
 

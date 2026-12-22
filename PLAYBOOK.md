@@ -31,7 +31,7 @@ humanoide-na-pratica/
 
 1. 🧠 Crie a pasta: `mkdir -p meu-humanoide/{dados,modelos,exemplos,testes} && cd meu-humanoide`.
 2. 🧠 Copie deste repositório os arquivos da árvore acima, cada um para a mesma pasta. Para escrever as contas do zero com a sua IA, use os pedidos da seção 5.
-3. ⚙️ Rode `python3 -m unittest discover -s testes`. Pronto quando sair `Ran 23 tests` e `OK`.
+3. ⚙️ Rode `python3 -m unittest discover -s testes`. Pronto quando sair `Ran 24 tests` e `OK`.
 4. ⚙️ Rode `python3 humanoide.py dia`. Pronto quando sair `Baterias: 2 (com 1 carregador) · trocas: 3`.
 5. ⚙️ Rode `python3 humanoide.py aceite exemplos/tentativas.csv; echo $?`. Pronto quando sair `REPROVADO` e o código `1`: o exemplo tem 17 acertos sem ajuda em 20.
 6. 🧠 Troque os números pelos do seu orçamento e preencha a ficha.

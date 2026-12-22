@@ -1,6 +1,6 @@
 # PLAYBOOK: Humanoid in Practice, from an empty folder to tested calculations
 
-[Guide](https://inematds.github.io/humanoide-na-pratica/guia/en/) · [Ready-to-use kit](https://github.com/inematds/humanoide-na-pratica)
+Guide: https://inematds.github.io/humanoide-na-pratica/guia/en/ · Ready-to-use kit: https://github.com/inematds/humanoide-na-pratica
 
 ## 1. What you’ll build
 
@@ -30,29 +30,29 @@ humanoide-na-pratica/
 ## 4. Step by step
 
 1. 🧠 Create the folder with `mkdir -p meu-humanoide/{dados,modelos,exemplos,testes} && cd meu-humanoide`.
-2. 🧠 Copy the files from this repository into the matching folders in the tree above. To write the calculations from scratch with your AI, use the prompts in section 5.
-3. ⚙️ Run `python3 -m unittest discover -s testes`. Look for `Ran 23 tests` and `OK` (the `humanoide.py` program itself responds in Portuguese).
-4. ⚙️ Run `python3 humanoide.py dia`. Look for `Baterias: 2 (com 1 carregador) · trocas: 3`.
-5. ⚙️ Run `python3 humanoide.py aceite exemplos/tentativas.csv; echo $?`. Expect `REPROVADO` and exit code `1` because the example has 17 unassisted successes in 20 attempts.
-6. 🧠 Replace the numbers with your budget figures and fill out the worksheet.
+2. 🧠 Copy the files shown in the tree above from this repository, keeping each file in its corresponding folder. To write the calculations from scratch with your AI, use the prompts in section 5.
+3. ⚙️ Run `python3 -m unittest discover -s testes`. You’re done when you see `Ran 24 tests` and `OK`.
+4. ⚙️ Run `python3 humanoide.py dia`. You’re done when you see `Baterias: 2 (com 1 carregador) · trocas: 3` (the program outputs its results in Portuguese).
+5. ⚙️ Run `python3 humanoide.py aceite exemplos/tentativas.csv; echo $?`. You’re done when you see `REPROVADO` and exit code `1`. The example has 17 unassisted successes out of 20 attempts.
+6. 🧠 Replace the numbers with those from your budget and fill out the form.
 
 ## 5. AI prompts
 
-**Battery.** “Using only the Python standard library, write a function that takes working hours, minutes of use per charge, minutes to recharge, minutes to swap a battery, and the number of chargers. Simulate battery rotation and return the fewest batteries needed so the robot never has to wait for a battery to charge. Reject zero, negative values, and NaN. Write the tests first.”
+**Batteries.** “Write a Python function using only the standard library. It should take the number of working hours, minutes of use per charge, minutes to recharge, minutes to swap a battery, and number of chargers. Simulate the battery rotation and return the minimum number of batteries needed so the robot never has to wait for a battery to charge. Reject zero, negative values, and NaN. Write the tests first.”
 
-**Acceptance.** “Read a CSV with the columns `tentativa`, `acertou`, `ajuda`, and `segundos`. Count only attempts that finished successfully without assistance. Show the success rate, the one-sided 95% Wilson lower bound, and the median time. Exit with 1 if the rate falls below the target or there are fewer attempts than agreed. Exit with 2 if the file contains an error.”
+**Acceptance.** “Read a CSV with the columns `tentativa`, `acertou`, `ajuda`, and `segundos`. Count an attempt as a success only if it was completed correctly and without help. Show the success rate, the one-sided 95% Wilson lower confidence bound, and the median time. Exit with 1 if the rate falls below the target or there are fewer attempts than agreed, and with 2 if the file contains an error.”
 
-**Noise.** “Read a CSV with the columns `situacao` and `db`. Calculate the average in the energy domain. Subtract the background noise only when the difference is 3 dB or more. Below that threshold, report that the two sources can’t be separated.”
+**Noise.** “Read a CSV with the columns `situacao` and `db`. Average the readings on an energy basis. Subtract background noise only when the difference is 3 dB or more. If the difference is smaller, say that the two sources cannot be separated.”
 
 ## 6. If something goes wrong
 
 | What you see | What to do |
 |---|---|
 | `falta a coluna …` | Compare the first line of the CSV with the first line of the file in `modelos/` |
-| `escreva sim ou não` | The column accepts `sim`, `não`, `1`, or `0` |
-| `falta a situação 'ambiente'` | Measure the room with the robot turned off and use `ambiente` as the label |
-| `Comprar nunca empata` | Your operator costs at least as much as the daily rental rate. Check whether the rate already includes the operator |
+| `escreva sim ou não` | The column accepts `sim`, `não`, 1, or 0 |
+| `falta a situação 'ambiente'` | Measure the noise in the room with the robot turned off and use that label |
+| `Comprar nunca empata` | Your operator costs as much as the daily rental rate or more. Check whether the daily rate already includes the operator |
 
 ## 7. Keeping it up to date
 
-Prices and battery specifications change. Every three months, open the links in `dados/fatos.csv`, update the recorded facts and the `conferido` column, and run the tests. The kit runs offline, so schedule this check yourself.
+Prices and battery specifications change. Every three months, open the links in `dados/fatos.csv`, update the facts and the `conferido` column, and run the tests. Do this manually. The kit does not access the internet.

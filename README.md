@@ -6,7 +6,7 @@
 
 ## O que é
 
-O humanoide já sai da fábrica sabendo andar, mas não sabe fazer o seu trabalho. Este kit gratuito mostra como ensinar uma tarefa a ele, o que dá para vender com isso e quanto custa manter o robô trabalhando: bateria, barulho, manutenção e treino. Serve para quem pensa em alugar, comprar ou prestar serviço com robôs. Traz contas que rodam no seu computador, modelos para preencher e 32 fatos com fonte. Você não precisa ter um robô para usar as contas.
+O humanoide já sai da fábrica sabendo andar, mas não sabe fazer o seu trabalho. Este kit gratuito mostra como ensinar uma tarefa a ele, o que dá para vender com isso e quanto custa manter o robô trabalhando: bateria, barulho, manutenção e treino. Serve para quem pensa em alugar, comprar ou prestar serviço com robôs. Traz contas que rodam no seu computador, modelos para preencher e 33 fatos com fonte. Você não precisa ter um robô para usar as contas.
 
 ## 📖 Guia de uso
 
@@ -28,7 +28,7 @@ cd humanoide-na-pratica
 python3 -m unittest discover -s testes
 ```
 
-A saída termina em `Ran 23 tests` e `OK`.
+A saída termina em `Ran 24 tests` e `OK`.
 
 | Comando | Para que serve |
 |---|---|
@@ -48,14 +48,15 @@ Saídas: `0` certo, `1` reprovado no aceite, `2` erro de entrada.
 ### Arquivos
 
 - `humanoide.py`: as contas.
-- `dados/fatos.csv`: 32 fatos, cada um com tipo (fabricante, documento na SEC, imprensa, locadora, conta ou medição nossa), data e link.
+- `dados/fatos.csv`: 33 fatos, cada um com tipo (fabricante, documento na SEC, imprensa, locadora, conta ou medição nossa), data e link.
 - `modelos/`: ficha da tarefa, plano de gravação, proposta, rotina do robô, diário, tentativas e ruído.
 - `exemplos/`: dados inventados para testar as contas.
-- `testes/`: 23 testes das contas, dos arquivos com erro e das fontes.
+- `testes/`: 24 testes das contas, dos arquivos com erro e das fontes.
 
 ### Como as contas funcionam
 
-- **Dia:** simula o rodízio e devolve o menor número de baterias em que o robô nunca espera a carga.
+- **Dia:** simula o rodízio e devolve o menor número de baterias em que o robô nunca espera a carga. Os 108 minutos de recarga são o mínimo teórico (9 Ah divididos por 5 A); o programa diz até que recarga o resultado vale.
+- **Treino:** margem é a parte do preço que fica com você. Com 50%, o preço é o dobro do custo.
 - **Aceite:** calcula a taxa de acerto sem ajuda e o piso de Wilson a 95% (o mínimo razoável a esperar com aquela quantidade de tentativas).
 - **Ruído:** faz a média em energia, que é como o som se soma, e desconta o ambiente quando a diferença é de 3 dB ou mais.
 
@@ -66,8 +67,8 @@ Saídas: `0` certo, `1` reprovado no aceite, `2` erro de entrada.
 3. 🧠 Confirme com o vendedor se a versão aceita desenvolvimento próprio.
 4. 🧠 Grave as demonstrações seguindo `modelos/plano-de-gravacao.md`, com o programa do fabricante ([xr_teleoperate](https://github.com/unitreerobotics/xr_teleoperate), no caso da Unitree).
 5. ⚙️ Treine com o [Isaac-GR00T](https://github.com/NVIDIA/Isaac-GR00T) ou o [unitree_lerobot](https://github.com/unitreerobotics/unitree_lerobot). Este passo não faz parte do kit e pede placa de vídeo.
-6. 🧠 Faça a prova e anote em `modelos/tentativas.csv`.
-7. ⚙️ Rode `aceite`. Reprovou: grave mais do caso que falhou e volte ao passo 4.
+6. 🧠 Copie o modelo (`cp modelos/tentativas.csv minha-prova.csv`), faça a prova e anote.
+7. ⚙️ Rode `python3 humanoide.py aceite minha-prova.csv`. Reprovou: grave mais do caso que falhou e volte ao passo 4.
 8. 🧠 Para cobrar, rode `treino` e adapte `modelos/proposta-de-treino.md`.
 9. 🧠 Em cada dia de uso, siga `modelos/rotina-do-robo.md` e preencha `modelos/diario.csv`.
 

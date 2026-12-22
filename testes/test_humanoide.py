@@ -39,6 +39,12 @@ class Dia(unittest.TestCase):
         r = h.dia(8, 60, 150, 5, 3)
         self.assertGreater(h._roda(480, 60, 150, 5, 3, r["baterias"] - 1)["espera"], 0)
 
+    def test_limite_da_recarga(self):
+        # a bateria que sai aos 120 min precisa voltar aos 245: cabe recarga de até 125 min
+        self.assertEqual(h.limite_recarga(8, 120, 108, 5, 1, 2), 125)
+        self.assertEqual(h.dia(8, 120, 125, 5, 1)["baterias"], 2)
+        self.assertEqual(h.dia(8, 120, 126, 5, 1)["baterias"], 3)
+
     def test_no_robo(self):
         r = h.dia(8, 240, 24, no_robo=True)          # NEO: 4 h de uso, 6 min por hora
         self.assertEqual(r["paradas"], 1)
@@ -70,7 +76,7 @@ class Treino(unittest.TestCase):
         r = h.treino(100, 3, 20, 50, 1000, 300, 20, 6, 0, 50)
         self.assertEqual((r["gravar"], r["dias"]), (125, 2))   # 145 x 3 min = 7,25 h
         self.assertAlmostEqual(r["custo"], 7.25 * 50 + 2000 + 300)
-        self.assertAlmostEqual(r["preco"], r["custo"] * 1.5)
+        self.assertAlmostEqual(r["preco"] - r["custo"], r["preco"] / 2)   # margem de 50% = metade do preço
 
     def test_rodadas(self):
         a, b = (h.treino(100, 3, 20, 50, 0, 300, rodadas=n) for n in (1, 2))
@@ -78,6 +84,7 @@ class Treino(unittest.TestCase):
 
     def test_perda_total(self):
         self.assertEqual(roda("treino", "--hora", "50", "--perda", "100")[0], 2)
+        self.assertEqual(roda("treino", "--hora", "50", "--margem", "100")[0], 2)
 
 
 class Aceite(unittest.TestCase):

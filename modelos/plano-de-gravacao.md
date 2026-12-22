@@ -5,7 +5,7 @@
 3. Grave no mínimo 50 a 100 demonstrações boas (recomendação do tutorial da NVIDIA para o G1).
 4. Errou, descarte na hora. Demonstração ruim ensina o erro.
 5. Separe para a prova uma posição e uma luz que nunca apareceram na gravação.
-6. Treine, prove 20 vezes, anote em `tentativas.csv` e rode `python3 humanoide.py aceite tentativas.csv`.
+6. Treine e prove 20 vezes. Copie o modelo com `cp modelos/tentativas.csv minha-prova.csv`, anote cada tentativa e rode `python3 humanoide.py aceite minha-prova.csv`.
 7. Reprovou: grave mais do caso que falhou, não mais do que já funciona.
 
 ## Direitos sobre a gravação
