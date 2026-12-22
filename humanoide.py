@@ -306,7 +306,7 @@ def cmd_dia(o):
         print(f"Baterias: {r['baterias']} (com {c}) · trocas: {r['paradas']}")
     if not o.no_robo and r["paradas"]:
         lim = limite_recarga(o.horas, o.uso, o.recarga, o.troca, o.carregadores, r["baterias"])
-        print(f"Vale enquanto a recarga real ficar em até {lim} min. Cronometre a sua antes de contratar")
+        print(f"Vale com {br(o.uso, 0)} min de uso e recarga de até {lim} min. Cronometre os dois antes de contratar")
     print(f"Trabalhando: {hm(r['util'])} · parado: {hm(r['parado'])} · {br(100 * r['util'] / r['total'], 0)}% do dia")
     return 0
 

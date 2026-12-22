@@ -5,11 +5,11 @@ Guía: https://inematds.github.io/humanoide-na-pratica/guia/es/ · Kit listo: ht
 ## 1. Qué vas a construir
 
 ```text
-ficha da tarefa ─> dia (baterias) ─> conta (alugar ou comprar)
+ficha de la tarea ─> dia (baterías) ─> conta (alquilar o comprar)
                                           │
-gravar ─> treinar ─> provar 20 vezes ─> aceite ─> APROVADO (saída 0) / REPROVADO (saída 1)
+grabar ─> entrenar ─> probar 20 veces ─> aceite ─> APROVADO (aprobado, salida 0) / REPROVADO (reprobado, salida 1)
                                           │
-                         treino (custo e preço) ─> proposta
+                         treino (costo y precio) ─> propuesta
 ```
 
 ## 2. Antes de empezar
@@ -20,10 +20,10 @@ Python 3.8 o posterior, sin dependencias. Costo cero. Probado en Linux con Pytho
 
 ```text
 humanoide-na-pratica/
-├── humanoide.py            # as seis contas
-├── dados/fatos.csv         # fatos com fonte
-├── modelos/                # fichas para preencher
-├── exemplos/               # dados inventados
+├── humanoide.py            # las seis cuentas
+├── dados/fatos.csv         # datos con fuente
+├── modelos/                # fichas para rellenar (en portugués)
+├── exemplos/               # datos inventados
 └── testes/test_humanoide.py
 ```
 

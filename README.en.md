@@ -39,7 +39,7 @@ The test output ends with `Ran 24 tests` and `OK` (the program itself displays i
 | `python3 humanoide.py ruido exemplos/ruido.csv` | Separates the robot’s noise from the room’s background noise |
 | `python3 humanoide.py fatos --tema bateria` | Lists facts with their sources, dates, and links |
 
-In the examples, R$ 8.999 and R$ 219.000 are prices advertised by a Brazilian rental company. The operator cost, reserve, hourly rate, daily robot cost, computer cost, and margin are sample values. Replace them with your own.
+In the examples, R$8,999 and R$219,000 are prices advertised by a Brazilian rental company. The operator cost, reserve, hourly rate, daily robot cost, computer cost, and margin are sample values. Replace them with your own.
 
 For a robot that recharges itself, run `python3 humanoide.py dia --uso 240 --recarga 24 --no-robo` (using figures from the 1X NEO spec sheet).
 

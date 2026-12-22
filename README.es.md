@@ -62,7 +62,7 @@ Códigos de salida: `0` ejecución correcta, `1` prueba de aceptación no supera
 
 ## El proceso, de principio a fin
 
-1. 🧠 Rellena `modelos/ficha-da-tarefa.md`. Si se cumple alguna condición de «Detente aquí si», elige otra tarea.
+1. 🧠 Rellena `modelos/ficha-da-tarefa.md`. Si se cumple alguna condición de «Pare aqui se» (Detente aquí si), elige otra tarea.
 2. ⚙️ Ejecuta `dia` y `conta` con las cifras de tu presupuesto.
 3. 🧠 Confirma con el vendedor si la versión permite desarrollar software propio.
 4. 🧠 Graba las demostraciones siguiendo `modelos/plano-de-gravacao.md`, con el programa del fabricante ([xr_teleoperate](https://github.com/unitreerobotics/xr_teleoperate) en el caso de Unitree).
