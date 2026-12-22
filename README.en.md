@@ -11,6 +11,7 @@ A humanoid comes from the factory knowing how to walk, but it has yet to learn y
 ## 📖 User guide
 
 - [Illustrated guide](https://inematds.github.io/humanoide-na-pratica/guia/en/)
+- 🎬 Video: https://www.youtube.com/watch?v=oEaAQhRWu4Y (Short, 51 s, in Portuguese)
 - [Playbook for building the kit from an empty folder](PLAYBOOK.en.md)
 - Kit — this repository
 
