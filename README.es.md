@@ -18,6 +18,28 @@ El humanoide sale de fábrica sabiendo caminar, pero no sabe hacer tu trabajo. E
 
 Pega esto en tu IA: «Lee https://github.com/inematds/humanoide-na-pratica, explícame en lenguaje sencillo qué calcula y, cuando te dé el visto bueno, haz el cálculo de la batería y el de alquilar o comprar con mis cifras».
 
+## Qué incluye el kit
+
+Este kit te ayuda a saber, antes de gastar, cuánto cuesta poner a trabajar a un humanoide, cómo enseñarle una tarea y qué precio proponerle al cliente. Para eso, recibes lo siguiente:
+
+**Las cuentas, los datos y las plantillas**
+
+- **[Cuenta del día de trabajo](humanoide.py)**: muestra cuántas baterías necesitas para el día, cuántos cambios de batería o paradas habrá y cuánto tiempo estará parado el robot.
+- **[Cuenta de alquilar o comprar](humanoide.py)**: calcula con cuántos días de uso cuesta lo mismo comprar que alquilar durante el primer año y qué opción te sale más barata según los días que planeas usar el robot.
+- **[Cuenta de enseñar una tarea](humanoide.py)**: suma los costos de la persona, el robot y la computadora, y muestra las horas de trabajo, el costo total y el precio con el margen que elijas.
+- **[Prueba de la tarea](humanoide.py)**: lee los intentos que anotaste, cuenta solo los aciertos sin ayuda y te dice si el robot alcanzó la meta acordada.
+- **[Comparación de ruido](humanoide.py)**: lee las mediciones que hiciste con el celular y separa el ruido del robot del ruido de la sala cuando la diferencia entre las mediciones lo permite.
+- **[33 datos con su fuente](dados/fatos.csv)**: muestra datos sobre el precio, la batería, los servicios y el entrenamiento, con la fecha, quién los dio y un enlace a la fuente.
+- **[Ficha de la tarea y plan de grabación](modelos)**: definen qué cuenta como acierto, cuándo dejar de intentar la tarea y cómo grabar las demostraciones para el robot.
+- **[Propuesta para el cliente (en portugués)](modelos/proposta-de-treino.md)**: incluye un texto que puedes adaptar con lo que recibe el cliente, cómo se hace la prueba, qué queda fuera, el precio y el plazo.
+- **[Rutina de cuidado y registro del robot (en portugués)](modelos/rotina-do-robo.md)**: indica qué revisar antes, durante y después del uso e incluye una hoja de cálculo para anotar horas de uso, caídas y costos.
+
+**Qué más incluye**
+
+- **[Ejemplos completos](exemplos)**: incluyen intentos y mediciones de ruido inventados para que veas cómo funcionan las cuentas antes de usar tus propios datos.
+- **[Playbook](PLAYBOOK.es.md)**: te enseña a armar el kit desde una carpeta vacía, con instrucciones listas para darle a tu IA y soluciones a errores comunes.
+- **[24 pruebas automáticas](testes/test_humanoide.py)**: comprueban que las cuentas den el resultado esperado, que se rechacen los archivos con errores y que cada dato tenga su fuente.
+
 ---
 
 ## Instalación técnica

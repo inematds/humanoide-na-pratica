@@ -18,6 +18,28 @@ A humanoid comes from the factory knowing how to walk, but it has yet to learn y
 
 Paste this into your AI assistant: “Read https://github.com/inematds/humanoide-na-pratica and explain in plain English what it calculates. Once I give you the go-ahead, run the battery and rent-or-buy calculations with my numbers.”
 
+## What’s in the kit
+
+This kit helps you figure out, before you spend any money, what it costs to put a humanoid robot to work, how to teach it a task, and what price to quote your client. Here’s what you get:
+
+**Calculations, facts, and templates**
+
+- **[Workday battery calculator](humanoide.py)**: shows how many batteries you’ll need for the day, how many swaps or stops to expect, and how long the robot will be idle.
+- **[Rent-or-buy calculator](humanoide.py)**: calculates how many days of use it takes for buying and renting to cost the same in the first year and shows which is cheaper based on how many days you plan to use the robot.
+- **[Task training calculator](humanoide.py)**: adds up labor, robot, and computing costs and shows the hours of work, the total cost, and the price based on the margin you choose.
+- **[Task test](humanoide.py)**: reads your trial records, counts only successes without help, and tells you whether the robot met the target you agreed on.
+- **[Noise comparison](humanoide.py)**: reads the noise measurements you took with your phone and estimates the robot’s noise level when it’s far enough above the room’s background noise.
+- **[33 facts with sources](dados/fatos.csv)**: covers pricing, batteries, services, and training, with a date, a link, and who said it for each entry.
+- **[Task worksheet and recording plan](modelos)**: define what counts as success, when to stop attempting the task, and how to record demonstrations for the robot.
+- **[Client proposal (in Portuguese)](modelos/proposta-de-treino.md)**: gives you a proposal you can adapt that covers what the client gets, how the task will be tested, what’s out of scope, the price, and the timeline.
+- **[Robot maintenance routine and log (in Portuguese)](modelos/rotina-do-robo.md)**: lists what to check before, during, and after use and gives you a spreadsheet to log operating hours, falls, and costs.
+
+**What else is included**
+
+- **[Completed examples](exemplos)**: use made-up trial results and noise readings so you can see how the calculations work before entering your own data.
+- **[Playbook](PLAYBOOK.en.md)**: shows you how to build the kit from an empty folder, with ready-to-use prompts for your AI assistant and fixes for common errors.
+- **[24 automated tests](testes/test_humanoide.py)**: check that the calculations return the expected results, files with errors are rejected, and every fact has a source.
+
 ---
 
 ## Technical setup

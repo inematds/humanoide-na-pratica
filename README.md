@@ -18,6 +18,28 @@ O humanoide já sai da fábrica sabendo andar, mas não sabe fazer o seu trabalh
 
 Cole na sua IA: "Leia https://github.com/inematds/humanoide-na-pratica, me explique em linguagem simples o que ele calcula e, com o meu sim, rode a conta da bateria e a de alugar ou comprar com os meus números."
 
+## O que vem no kit
+
+Este kit serve para você saber, antes de gastar, quanto custa pôr um humanoide para trabalhar, como ensinar uma tarefa a ele e que preço propor ao cliente. Para isso, você recebe:
+
+**As contas, os fatos e os modelos**
+
+- **[Conta do dia de trabalho](humanoide.py)**: mostra quantas baterias o dia pede, quantas trocas ou paradas haverá e quanto tempo o robô fica parado.
+- **[Conta de alugar ou comprar](humanoide.py)**: calcula em quantos dias de uso a compra empata com o aluguel no primeiro ano e, com os seus dias, o que sai mais barato.
+- **[Conta de ensinar uma tarefa](humanoide.py)**: soma pessoa, robô e computador e mostra as horas de trabalho, o custo e o preço com a margem que você escolher.
+- **[Prova da tarefa](humanoide.py)**: lê as tentativas anotadas, conta só os acertos sem ajuda e diz se o robô passou na meta combinada.
+- **[Comparação de barulho](humanoide.py)**: lê as medições que você fez com o celular e separa o som do robô do som da sala, quando a diferença permite.
+- **[33 fatos com fonte](dados/fatos.csv)**: mostra informações sobre preço, bateria, serviços e treino, com quem disse, data e link.
+- **[Ficha da tarefa e plano de gravação](modelos)**: definem o que conta como certo, quando desistir da tarefa e como gravar as demonstrações para o robô.
+- **[Proposta para o cliente](modelos/proposta-de-treino.md)**: traz um texto para adaptar, com o que o cliente recebe, como é a prova, o que fica de fora, preço e prazo.
+- **[Rotina e diário do robô](modelos/rotina-do-robo.md)**: lista o que olhar antes, durante e depois do uso e dá uma planilha para anotar horas, quedas e custos.
+
+**O que vem junto**
+
+- **[Exemplos preenchidos](exemplos)**: trazem tentativas e medições de barulho inventadas, para você ver as contas funcionando antes de usar as suas.
+- **[Playbook](PLAYBOOK.md)**: ensina a montar o kit da pasta vazia, com pedidos prontos para a sua IA e soluções para erros comuns.
+- **[24 testes automáticos](testes/test_humanoide.py)**: conferem se as contas dão o resultado esperado, se arquivos com erro são recusados e se cada fato tem fonte.
+
 ---
 
 ## Instalação técnica
