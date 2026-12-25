@@ -18,6 +18,13 @@ O humanoide já sai da fábrica sabendo andar, mas não sabe fazer o seu trabalh
 
 Cole na sua IA: "Leia https://github.com/inematds/humanoide-na-pratica, me explique em linguagem simples o que ele calcula e, com o meu sim, rode a conta da bateria e a de alugar ou comprar com os meus números."
 
+## Quanto custa
+
+O guia e o kit são gratuitos, e as contas rodam no seu computador sem cobrança por uso. Se quiser a ajuda de uma IA, ela pode exigir assinatura paga. O gasto grande é o robô: aluguel no Brasil anunciado a partir de R$ 8.999 por dia, visto em 22/12/2026.
+
+- **🧠 IA:** Lê o kit, explica em linguagem simples e roda as contas com o seu sim. Gasta o limite do seu plano. É opcional: dá para seguir o README sem ela.
+- **⚙️ Programa, sem IA:** Contas de bateria, aluguel ou compra, preço do treino, prova da tarefa e barulho. Tudo em Python, sem internet e sem gastar IA.
+
 ## O que vem no kit
 
 Este kit serve para você saber, antes de gastar, quanto custa pôr um humanoide para trabalhar, como ensinar uma tarefa a ele e que preço propor ao cliente. Para isso, você recebe:

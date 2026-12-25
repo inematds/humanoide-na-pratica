@@ -18,6 +18,13 @@ A humanoid comes from the factory knowing how to walk, but it has yet to learn y
 
 Paste this into your AI assistant: “Read https://github.com/inematds/humanoide-na-pratica and explain in plain English what it calculates. Once I give you the go-ahead, run the battery and rent-or-buy calculations with my numbers.”
 
+## How much it costs
+
+The guide and the kit are free, and the calculations run on your computer with no usage fees. If you want help from an AI, it may require a paid subscription. The big expense is the robot: rentals in Brazil are advertised starting at R$8,999 per day, as seen on December 22, 2026.
+
+- **🧠 AI:** Reads the kit, explains it in plain language, and runs the calculations with your permission. Uses your plan's limit. It's optional: you can follow the README without it.
+- **⚙️ Software, no AI:** Calculations for batteries, renting or buying, training price, the task test, and noise. All in Python, without an internet connection and without using any AI.
+
 ## What’s in the kit
 
 This kit helps you figure out, before you spend any money, what it costs to put a humanoid robot to work, how to teach it a task, and what price to quote your client. Here’s what you get:

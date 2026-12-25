@@ -18,6 +18,13 @@ El humanoide sale de fábrica sabiendo caminar, pero no sabe hacer tu trabajo. E
 
 Pega esto en tu IA: «Lee https://github.com/inematds/humanoide-na-pratica, explícame en lenguaje sencillo qué calcula y, cuando te dé el visto bueno, haz el cálculo de la batería y el de alquilar o comprar con mis cifras».
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos, y los cálculos se hacen en tu computadora sin cobro por uso. Si quieres la ayuda de una IA, puede requerir una suscripción de pago. El gasto grande es el robot: alquiler en Brasil anunciado desde R$ 8.999 por día, visto el 22/12/2026.
+
+- **🧠 IA:** Lee el kit, lo explica en lenguaje sencillo y hace los cálculos con tu permiso. Gasta el límite de tu plan. Es opcional: puedes seguir el README sin ella.
+- **⚙️ Programa, sin IA:** Cálculos de baterías, alquiler o compra, precio del entrenamiento, prueba de la tarea y ruido. Todo en Python, sin internet y sin gastar IA.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a saber, antes de gastar, cuánto cuesta poner a trabajar a un humanoide, cómo enseñarle una tarea y qué precio proponerle al cliente. Para eso, recibes lo siguiente:
